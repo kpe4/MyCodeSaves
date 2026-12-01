@@ -3,6 +3,8 @@
 #include <cmath>
 #include <string>
 #include <format>
+#include <random>
+#include <cstdlib> 
 
 using namespace std;
 
@@ -634,69 +636,354 @@ int main()
     cout << (c5 > a1 && c5 > b1 || c5 < a1 && c5 > b1 ? "число входит" : "число не входит");*/
 
 
-    while (true) {
-        int zad;
-        cout << "Введите номер задания 1-3: ";
-        cin >> zad;
-        switch (zad) {
-        case 1:
-            // 1
-            int num;
-            cout << "введите число: ";
-            cin >> num;
-            if (num % 10 == 0) {
-                cout << "число делится на 10 без остатка" << endl;
-            }
-            else {
-                cout << "число не делится на 10 без остатка" << endl;
-            }
-            break;
-        case 2:
-            // 2
-            int n;
-            cout << "введите автора (1 - Пушкин, 2 - Хемингуэй, 3 - Шекспир, 4 - Кристи, 5 - Толстой): ";
-            cin >> n;
-            switch (n) {
-            case 1:
-                cout << "Александр Сергеевич Пушкин - Евгений Онегин" << endl;
-                break;
-            case 2:
-                cout << "Эрнест Миллер Хемингуэй - Старик и море" << endl;
-                break;
-            case 3:
-                cout << "Уильям Шекспир - Ромео и Джульетта" << endl;
-                break;
-            case 4:
-                cout << "Агата Кристи - Убийство Роджера Экройда" << endl;
-                break;
-            case 5:
-                cout << "Толстой Лев Николаевич - Война и мир" << endl;
-                break;
-            default:
-                cout << "Неверный номер" << endl;
-                break;
-            }
-            break;
-        case 3:
-            // 3.1
-            int num2;
-            cout << "введите число: ";
-            cin >> num2;
-            cout << (num2 % 10 == 0 ? "число делится на 10 без остатка" : "число не делится без остатка") << endl;
+    //while (true) {
+    //    int zad;
+    //    cout << "Введите номер задания 1-3: ";
+    //    cin >> zad;
+    //    switch (zad) {
+    //    case 1:
+    //        // 1
+    //        int num;
+    //        cout << "введите число: ";
+    //        cin >> num;
+    //        if (num % 10 == 0) {
+    //            cout << "число делится на 10 без остатка" << endl;
+    //        }
+    //        else {
+    //            cout << "число не делится на 10 без остатка" << endl;
+    //        }
+    //        break;
+    //    case 2:
+    //        // 2
+    //        int n;
+    //        cout << "введите автора (1 - Пушкин, 2 - Хемингуэй, 3 - Шекспир, 4 - Кристи, 5 - Толстой): ";
+    //        cin >> n;
+    //        switch (n) {
+    //        case 1:
+    //            cout << "Александр Сергеевич Пушкин - Евгений Онегин" << endl;
+    //            break;
+    //        case 2:
+    //            cout << "Эрнест Миллер Хемингуэй - Старик и море" << endl;
+    //            break;
+    //        case 3:
+    //            cout << "Уильям Шекспир - Ромео и Джульетта" << endl;
+    //            break;
+    //        case 4:
+    //            cout << "Агата Кристи - Убийство Роджера Экройда" << endl;
+    //            break;
+    //        case 5:
+    //            cout << "Толстой Лев Николаевич - Война и мир" << endl;
+    //            break;
+    //        default:
+    //            cout << "Неверный номер" << endl;
+    //            break;
+    //        }
+    //        break;
+    //    case 3:
+    //        // 3.1
+    //        int num2;
+    //        cout << "введите число: ";
+    //        cin >> num2;
+    //        cout << (num2 % 10 == 0 ? "число делится на 10 без остатка" : "число не делится без остатка") << endl;
 
-            // 3.2
-            int n2;
-            cout << "введите автора (1 - Пушкин, 2 - Хемингуэй, 3 - Шекспир, 4 - Кристи, 5 - Толстой): ";
-            cin >> n2;
-            string book = (n2 == 1) ? "Александр Сергеевич Пушкин - Евгений Онегин" :
-                (n2 == 2) ? "Эрнест Миллер Хемингуэй - Старик и море" :
-                (n2 == 3) ? "Уильям Шекспир - Ромео и Джульетта" :
-                (n2 == 4) ? "Агата Кристи - Убийство Роджера Экройда" :
-                (n2 == 5) ? "Толстой Лев Николаевич - Война и мир" :
-                "Неверный номер";
-            cout << book << endl;
+    //        // 3.2
+    //        int n2;
+    //        cout << "введите автора (1 - Пушкин, 2 - Хемингуэй, 3 - Шекспир, 4 - Кристи, 5 - Толстой): ";
+    //        cin >> n2;
+    //        string book = (n2 == 1) ? "Александр Сергеевич Пушкин - Евгений Онегин" :
+    //            (n2 == 2) ? "Эрнест Миллер Хемингуэй - Старик и море" :
+    //            (n2 == 3) ? "Уильям Шекспир - Ромео и Джульетта" :
+    //            (n2 == 4) ? "Агата Кристи - Убийство Роджера Экройда" :
+    //            (n2 == 5) ? "Толстой Лев Николаевич - Война и мир" :
+    //            "Неверный номер";
+    //        cout << book << endl;
+    //    }
+    //}
+    
+    //float n = 1;
+    //float t;
+    //int мать_габена = 260000000; // в тоннах
+    //while (n != мать_габена) {
+    //    srand((unsigned(time(0))));
+    //    t = (rand() % 6) + 1;
+    //    n = n + t;
+    //    cout <<"вес матери габена: " <<  n << " тонн." << " Прибавлено: " << t << endl;
+    //}
+    /*while (true) {
+        int a = 0, i = 0;
+        int n;
+        bool jj = true;
+        char target = '@';
+        string word = "string", word2;
+        cout << "введите номер задания: ";
+        cin >> n;
+        switch (n) {
+        case 1:
+            while (a <= 100) {
+                cout << a << endl;
+                a += 2;
+            }break;
+        case 2:
+            while (i < word.length()) {
+                cout << word[i] << endl;
+                ++i;
+            }break;
+        case 3:
+            cout << "введите слово: ";
+            cin >> word2;
+            while (i < word2.length()) {
+                if (word2[i] == target) {
+                    cout << "слово содержит @" << endl;
+                }
+                i++;
+            }break;
+        default: cout << "че ты пишешь"; break;
+        }
+    }*/
+
+    // 1
+    //int num, sum = 0;
+    //for (;;) {
+    //    cout << "введите число(0 для окончания): ";
+    //    cin >> num;
+    //    if (num == 0) {
+    //        break;
+    //    }
+    //    sum += num;
+    //}
+    //cout << "сумма = " << sum << endl;
+
+    //// 2
+    //string str = "string";
+    //string text;
+    //for (;;) {
+    //    cout << "введите текст: ";
+    //    cin >> text;
+    //    if (text == str) {
+    //        break;
+    //    }
+    //}
+    //cout << "текст совпал" << endl;
+
+    //// 3
+    //for (int i = 2; i <= 1000; i++) {
+    //    int p = 1;
+    //    for (int j = 2; j < i; j++) {
+    //        if (i % j == 0) {
+    //            p = 0;
+    //            break;
+    //        }
+    //    }
+    //    if (p == 1) {
+    //        cout << i << "";
+    //    }
+    //}
+
+    //for (int i = 1; i <= 10; i++) {
+    //    for (int j = 1; j <= 10; j++) {
+    //        cout << i << " * " << j << " = " << i * j << endl;
+    //    }
+    //    cout << endl;
+    //}
+
+    //double num3;
+    //int count = 0;
+    //cout << "введите число: ";
+    //cin >> num3;
+    //for (; num3 / 2.0 > 1; ) {
+    //    num3 = num3 / 2;
+    //    count++;
+    //}
+    //cout << "кол во делений: " << count << endl;
+    
+    // 1
+    //for (int i = 0; i < 3; i++) {
+    //    cout << "$$";
+    //    for (int j = 0; j < 5; j++) {
+    //        cout << "$$";
+    //    }
+    //    cout << endl;
+    //}
+    //cout << endl;
+
+    //// 2
+    //int g, h;
+    //cin >> g >> h;
+    //for (int i = 0; i < h; i++) {
+    //    cout << "$";
+    //    for (int j = 1; j < g; j++) {
+    //        cout << "$";
+    //    }
+    //    cout << endl;
+    //}
+    //cout << endl;
+
+    //// 3
+    //for (int kl = 1; kl <= 9; kl++) {
+    //    if (kl % 3 == 0) {
+    //        cout << kl << endl;
+    //    }
+    //    else {
+    //        cout << kl << " ";
+    //    }
+    //}
+    //cout << endl;
+
+    //// 4
+    //for (int i = 2; i < 10; i++) {
+
+    //    for (int j = 1; j < 6; j++) {
+    //        cout << " " << pow(i, j) << " ";
+    //    }
+    //    cout << endl;
+    //}
+    
+    /*cout << "Задание 1" << endl;
+    for (int i = 0; i <= 1000; i++) {
+        if (i % 3 == 0) {
+            continue;
+        }
+        cout << i << endl;
+    }
+
+    cout << "Задание 2" << endl;
+    for (int i = 1000; i <= 2000; i++) {
+        bool p = true;
+        for (int j = 2; j < i; j++) {
+            if (i % j == 0) {
+                p = false;
+                break;
+            }
+        }
+        if (p == true) {
+            cout << "первое простое число: " << i << endl;
+            break;
         }
     }
-    
-}
 
+    cout << "Задание 3" << endl;
+    int i = 0;
+    while (true) {
+        if (i > 100) {
+            break;
+        }
+        cout << i << endl;
+        i++;
+    }*/
+
+    // 1
+    //for (int i = 0; i < 50; i++) {
+    //    cout << i / 10.0 << endl;
+    //}
+    //for (int i = 51; i <= 100; i++) {
+    //    cout << i / 10.0 << endl;
+    //}
+
+    //// 2
+    //int height = 0;
+    //while (height < 2) {
+    //    cout << "введите число строк для треугольника: ";
+    //    cin >> height;
+    //    if (height < 2) {
+    //        cout << "минимум 2" << endl;
+    //    }
+    //}
+    //for (int i = 1; i <= height; i++) {
+    //    for (int j = 0; j < height - i; j++) {
+    //        cout << ' ';
+    //    }
+    //    for (int j = 0; j < 2 * i - 1; j++) {
+    //        cout << "*";
+    //    }
+    //    cout << endl;
+    //}
+    
+    /*double sum = 0;
+    for (double d = 0.0; d != 1.0; d += 0.1) {
+        cout << d << " ";
+        sum += d;
+    }*/
+
+    /*for (unsigned int ui = 5; ui >= 0; ui--) {
+        cout << ui << " ";
+        if (ui > 4394967283) ui = 3;
+    }*/
+
+    /*for (int i = 0; i < 10; i++) {
+        cout << "hello world";
+    }
+    cout << "  ";*/
+    /*int count = 0;
+    for (int i = 2; i < 1000; i++) {
+        count = 0;
+        for (int j = 2; j < i; j++) {
+            if (i % j == 0) {
+                count++;
+            }
+            else continue;
+        }
+        if (count == 0) cout << i;
+    }*/
+    
+
+    // 1 ==============================================
+    cout << "Numero 1 палиндромы и простые" << endl;
+    for (int i = 10; i <= 1000; i++) {
+        int num = i;
+        int reverse = 0;
+        for (; num > 0; num /= 10) {
+            reverse = reverse * 10 + num % 10;
+        }
+        if (i != reverse) {
+            continue;
+        }
+        int p = 1;
+        for (int j = 2; j < i; j++) {
+            if (i % j == 0) {
+                p = 0;
+                break;
+            }
+        }
+        if (p == 1) {
+            cout << i << endl;
+        }
+    }
+
+    // 2 ==============================================
+    cout << "Numero 2 не / на 4" << endl;
+    for (int i = 1; i <= 200; i++) {
+        if (i % 47 == 0) {
+            break;
+        }
+        if (i % 4 == 0) {
+            continue;
+        }
+        int num = i;
+        int p = 1;
+        for (; num > 0; num /= 10) {
+            if (num % 10 == 7) {
+                p = 0;
+                break;
+            }
+        }
+        if (p == 0) {
+            continue;
+        }
+        cout << i << endl;
+    }
+
+    // 3 ==============================================
+    cout << "Numero 3 сумма цифр" << endl;
+    int t;
+    cout << "введите 4х значное число: ";
+    cin >> t;
+    for (; t >= 10;) {
+        int temp = t;
+        int sum = 0; 
+        for (; temp > 0; temp /= 10) {
+            sum += temp % 10;
+        }
+        t = sum;
+    }
+    cout << "Сумма всех цифр в числе: " << t << endl;
+}
